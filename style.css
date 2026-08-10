@@ -1,0 +1,214 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* 🌸 Glassmorphism Effects */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.1);
+}
+
+.card {
+  border-radius: 35px;
+  padding: 40px 24px;
+  max-width: 450px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+/* 💖 Glowing Hearts Background */
+.heart-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.heart-particle {
+  position: fixed;
+  font-size: 20px;
+  animation: floatUp 5s linear infinite;
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* 👑 Header Styles */
+.heart-badge {
+  background: #ffe5ec;
+  color: #ff4d6d;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 18px;
+  letter-spacing: 0.8px;
+}
+
+.glowing {
+  animation: glowingEffect 2s infinite;
+}
+
+@keyframes glowingEffect {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 77, 109, 0.5); }
+  50% { box-shadow: 0 0 25px rgba(255, 77, 109, 0.8); }
+}
+
+.header h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 38px;
+  color: #ff4d6d;
+  margin-bottom: 10px;
+}
+
+.header p {
+  font-size: 14px;
+  color: #7d8597;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/*  Grid & Option Cards */
+.section {
+  text-align: left;
+  margin-bottom: 25px;
+}
+
+.section h3 {
+  font-size: 15px;
+  color: #2b2d42;
+  margin-bottom: 15px;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.option-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.option-card input {
+  position: absolute;
+  opacity: 0;
+}
+
+.card-content {
+  background: #ffffff;
+  border: 3px solid #f8edeb;
+  border-radius: 20px;
+  overflow: hidden;
+  text-align: center;
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-content img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+}
+
+.card-content span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  padding: 12px 8px;
+  display: block;
+}
+
+.option-card input:checked + .card-content {
+  border-color: #ffb5a7;
+  transform: translateY(-5px);
+  box-shadow: 0px 8px 20px rgba(255, 181, 167, 0.3);
+}
+
+/* 📅 Calendar Styling */
+.calendar-input {
+  width: 100%;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: #ff4d6d;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+.calendar-input::placeholder {
+  color: rgba(255, 77, 109, 0.7);
+}
+
+/* Submit Button */
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+  color: #ffffff;
+  border: none;
+  padding: 18px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+  box-shadow: 0px 10px 25px rgba(255, 117, 140, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.submit-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0px 12px 30px rgba(255, 117, 140, 0.6);
+}
+
+/* Custom Calendar Popup Aesthetics */
+.flatpickr-calendar.glass-effect {
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+  top: 10px !important;
+}
+
+.flatpickr-day.selected {
+  background: #ff758c !important;
+  border-color: #ff758c !important;
+}
+
+.flatpickr-day.today {
+  border-color: #ff758c !important;
+  color: #ff758c !important;
+}
+
