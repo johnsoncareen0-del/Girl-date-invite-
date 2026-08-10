@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Surprise for Maya 💖✨</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Fonts & Calendar Library -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+<body>
+
+  <!-- Floating Hearts Background -->
+  <div class="heart-container" id="hearts"></div>
+
+  <div class="card glass-effect">
+    <div class="header">
+      <div class="heart-badge glowing">💖 FOR THE MOST BEAUTIFUL MAIA</div>
+      <h1>My Dearest Maia,</h1>
+      <p>I want to plan the perfect day for us, but it wouldn't be complete without you picking your favorite things! 👑✨</p>
+    </div>
+
+    <!-- CHOICE 1: SWEET TREATS -->
+    <div class="section">
+      <h3>1. What are we eating? 🍰</h3>
+      <div class="options-grid">
+        <label class="option-card">
+          <input type="radio" name="treat" value="Pastries">
+          <div class="card-content">
+            <img src="https://i.ibb.co/Xz9529g/pastries.jpg" alt="Pastries">
+            <span>The Hives Pastries & Coffee 🥐☕</span>
+          </div>
+        </label>
+        <label class="option-card">
+          <input type="radio" name="treat" value="Chicken">
+          <div class="card-content">
+            <img src="https://i.ibb.co/Vmx65D0/chicken.jpg" alt="Chicken">
+            <span>Chicken Inn Feast 🍗🥤</span>
+          </div>
+        </label>
+        <label class="option-card">
+          <input type="radio" name="treat" value="Ice Cream">
+          <div class="card-content">
+            <img src="https://i.ibb.co/tBq2N1p/ice-cream.jpg" alt="Ice Cream">
+            <span>Ice Cream & Cute Photos 🍦📸</span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- CHOICE 2: THE VIBE -->
+    <div class="section">
+      <h3>2. Choose our date vibe 🎨</h3>
+      <div class="options-grid">
+        <label class="option-card">
+          <input type="radio" name="vibe" value="Sunset Walk">
+          <div class="card-content">
+            <img src="https://i.ibb_co/C74n5yL/sunset.jpg" alt="Sunset">
+            <span>Sunset Walk & Talking 🌅</span>
+          </div>
+        </label>
+        <label class="option-card">
+          <input type="radio" name="vibe" value="Shopping">
+          <div class="card-content">
+            <img src="https://i.ibb_co/fHM2H0g/shopping.jpg" alt="Shopping">
+            <span>Mini Shopping & Snacks 🛍️</span>
+          </div>
+        </label>
+        <label class="option-card">
+          <input type="radio" name="vibe" value="Movie">
+          <div class="card-content">
+            <img src="https://i.ibb_co/0hH515W/movie.jpg" alt="Movie">
+            <span>Cozy Movie Night 🍿✨</span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- CHOICE 3: THE CALENDAR (WHAT I MISSED!) -->
+    <div class="section">
+      <h3>3. Pick our magical date 📅</h3>
+      <input type="text" id="datePicker" class="calendar-input glass-effect" placeholder="Select your favorite day...">
+    </div>
+
+    <!-- BUTTON -->
+    <button onclick="sendRSVP()" class="submit-btn glowing">Submit My Perfect Date 💌</button>
+  </div>
+
+  <!-- Scripts: Calendar & Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <script>
+    // 1. Initialize Calendar
+    flatpickr("#datePicker", {
+      enableTime: false,
+      dateFormat: "F j, Y",
+      minDate: "today",
+      theme: "light",
+      onOpen: function(selectedDates, dateStr, instance) {
+          document.querySelector(".flatpickr-calendar").classList.add("glass-effect");
+      }
+    });
+
+    // 2. Generate Floating Hearts
+    function createHeart() {
+      const heartContainer = document.getElementById('hearts');
+      const heart = document.createElement('div');
+      heart.classList.add('heart-particle');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+      heartContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 300);
+
+    // 3. RSVP Action (The Confetti!)
+    function sendRSVP() {
+      confetti({
+        particleCount: 150,
+        spread: 100,
+        origin: { y: 0.6 },
+        colors: ['#ff9a9e', '#fecfef', '#ffffff']
+      });
+      alert("WOOHOO! 🎉 Your perfect date is officially locked in! Get ready to be spoiled, Maia! 💖✨");
+    }
+  </script>
+</body>
+</html>
